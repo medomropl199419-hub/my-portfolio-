@@ -1,0 +1,381 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مريم هاني | Portfolio</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    padding: 20px 12px;
+    font-family: Arial, sans-serif;
+    background: #10051f;
+    color: white;
+    overflow-x: hidden;
+    transition: background 0.5s;
+}
+
+#particles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.container {
+    max-width: 850px;
+    margin: auto;
+    position: relative;
+    z-index: 1;
+}
+
+header {
+    text-align: center;
+    padding: 55px 20px;
+    border-radius: 25px;
+    background: linear-gradient(135deg,#43005f,#170d43,#092b62);
+    border: 1px solid #ff35b8;
+    box-shadow: 0 0 25px #ff16ad55,
+                inset 0 0 30px #7228b344;
+}
+
+h1 {
+    font-size: 32px;
+    color: #ff55c8;
+    text-shadow: 0 0 15px #ff00b7;
+}
+
+header p {
+    color: #e6d9ff;
+    line-height: 2;
+}
+
+h2 {
+    color: #ff55c8;
+    border-bottom: 2px solid #a52bff;
+    padding-bottom: 12px;
+    text-shadow: 0 0 10px #ff00b755;
+}
+
+p, li {
+    line-height: 2;
+    color: #e5dcf8;
+}
+
+.section, .projects-section {
+    background: linear-gradient(135deg,#24103e,#15102f);
+    border: 1px solid #852bba;
+    padding: 23px;
+    margin-top: 22px;
+    border-radius: 20px;
+    box-shadow: 0 0 18px #9e26ff30;
+    opacity: 0;
+    transform: translateY(25px);
+    transition: 0.7s;
+}
+
+.section.show, .projects-section.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.project-card {
+    background: linear-gradient(135deg,#421044,#18295c);
+    border: 1px solid #ff38c7;
+    border-radius: 16px;
+    padding: 20px;
+    margin-top: 15px;
+    transition: 0.4s;
+}
+
+.project-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 0 25px #ff25c788;
+}
+
+.project-card h3 {
+    color: #62dfff;
+}
+
+.btn, .github-btn {
+    display: inline-block;
+    padding: 12px 18px;
+    margin: 7px 3px;
+    border: 1px solid #ff7cdb;
+    border-radius: 30px;
+    background: linear-gradient(135deg,#ff16a8,#a000ff);
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 0 12px #ff00ae66;
+}
+
+.btn:hover, .github-btn:hover {
+    transform: scale(1.08);
+    background: linear-gradient(135deg,#00cfff,#722bff);
+    box-shadow: 0 0 22px #00cfff;
+}
+
+.effects {
+    margin-top: 20px;
+}
+
+form input, form textarea {
+    width: 100%;
+    padding: 13px;
+    margin: 8px 0 15px;
+    background: #160c2b;
+    border: 1px solid #a52bff;
+    color: white;
+    border-radius: 10px;
+    outline: none;
+    font-family: Arial;
+}
+
+form input:focus, form textarea:focus {
+    border-color: #ff35bd;
+    box-shadow: 0 0 12px #ff35bd;
+}
+
+form textarea {
+    height: 110px;
+}
+
+.floating {
+    position: absolute;
+    bottom: -60px;
+    animation: rise linear forwards;
+    filter: drop-shadow(0 0 8px #ff25b8);
+}
+
+@keyframes rise {
+    0% {
+        transform: translateY(0) rotate(0deg) scale(.5);
+        opacity: 0;
+    }
+    20% { opacity: 1; }
+    100% {
+        transform: translateY(-110vh) rotate(360deg) scale(1.5);
+        opacity: 0;
+    }
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #ff6bd0;
+}
+
+@media(max-width:600px) {
+    h1 { font-size: 25px; }
+    .section, .projects-section { padding: 17px; }
+}
+</style>
+</head>
+
+<body>
+
+<div id="particles"></div>
+
+<div class="container">
+
+<header class="section">
+    <h1>مريم هاني 💗</h1>
+    <h2>WEB DEVELOPER</h2>
+    <p>
+        أهلاً بيكم في موقعي الشخصي ✨
+        أنا طالبة جامعية شغوفة بتعلم البرمجة
+        وتصميم مواقع الإنترنت.
+    </p>
+
+    <a href="#about" class="btn">اكتشف موقعي ↓</a>
+
+    <div class="effects">
+        <button class="btn" id="colorBtn">🌈 تغيير الألوان</button>
+        <button class="btn" id="magicBtn">✨ تأثير سحري</button>
+    </div>
+</header>
+
+<section class="section" id="about">
+    <h2>🌸 نبذة عني</h2>
+    <p>
+        أنا طالبة جامعية أتعلم حالياً أساسيات تطوير الويب،
+        وأسعى لتطوير مهاراتي باستمرار واكتساب خبرات جديدة.
+    </p>
+</section>
+
+<section class="section">
+    <h2>💎 المهارات</h2>
+    <ul>
+        <li><strong>HTML:</strong> بناء هيكل صفحات الويب.</li>
+        <li><strong>CSS:</strong> تنسيق وتصميم المواقع.</li>
+        <li><strong>JavaScript:</strong> إضافة الحركة والتفاعل.</li>
+    </ul>
+</section>
+
+<section class="projects-section">
+    <h2>🚀 مشاريعي</h2>
+
+    <div class="project-card">
+        <h3>📚 مشروع التعليم الإلكتروني</h3>
+        <p>بحث عن التعليم الإلكتروني ومنصات التعلم.</p>
+        <a href="https://medomropl199419-hub.github.io/final-task/"
+        target="_blank" class="github-btn">عرض المشروع</a>
+    </div>
+
+    <div class="project-card">
+        <h3>🎀 الآلة الحاسبة الوردية</h3>
+        <p>آلة حاسبة بتصميم وردي من إبداعي.</p>
+        <a href="https://medomropl199419-hub.github.io/calculator-/"
+        target="_blank" class="github-btn">عرض الآلة الحاسبة</a>
+    </div>
+
+    <div class="project-card">
+        <h3>🧡 الآلة الحاسبة الثانية</h3>
+        <p>آلة حاسبة بتصميم مختلف.</p>
+        <a href="https://medomropl199419-hub.github.io/calculator-2/"
+        target="_blank" class="github-btn">عرض الآلة الحاسبة</a>
+    </div>
+
+    <div class="project-card">
+        <h3>🥗 Healthy Life</h3>
+        <p>مشروع عن الطعام الصحي والحياة الصحية.</p>
+        <a href="https://medomropl199419-hub.github.io/Healthy-Life-/"
+        target="_blank" class="github-btn">عرض المشروع</a>
+    </div>
+</section>
+
+<section class="section">
+    <h2>💌 تواصل معي</h2>
+
+    <p><strong>البريد الإلكتروني:</strong> medomrop1199419@gmail.com</p>
+    <p><strong>المدينة:</strong> المنصورة، مصر</p>
+
+    <form id="contactForm">
+        <label>الاسم:</label>
+        <input type="text" placeholder="اكتب اسمك" required>
+
+        <label>البريد الإلكتروني:</label>
+        <input type="email" placeholder="example@email.com" required>
+
+        <label>الرسالة:</label>
+        <textarea placeholder="اكتب رسالتك هنا" required></textarea>
+
+        <button class="btn" type="submit">إرسال 💗</button>
+    </form>
+</section>
+
+<footer>
+    صنع بكل حب بواسطة مريم هاني 💜
+</footer>
+
+</div>
+
+<script>
+
+// الأشكال المتحركة
+let particles = document.getElementById("particles");
+
+let shapes = ["💗","✨","💜","⭐","🦋","🌸","💖"];
+
+function createShape() {
+    let item = document.createElement("span");
+
+    item.className = "floating";
+
+    item.innerHTML =
+        shapes[Math.floor(Math.random() * shapes.length)];
+
+    item.style.left = Math.random() * 100 + "%";
+    item.style.fontSize = (20 + Math.random() * 25) + "px";
+
+    let speed = 4 + Math.random() * 4;
+    item.style.animationDuration = speed + "s";
+
+    particles.appendChild(item);
+
+    setTimeout(() => item.remove(), speed * 1000);
+}
+
+setInterval(createShape, 400);
+
+// ظهور الأقسام
+let observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if(entry.isIntersecting) {
+            entry.target.classList.add("show");
+        }
+    });
+}, {threshold: 0.1});
+
+document.querySelectorAll(".section, .projects-section")
+.forEach(section => observer.observe(section));
+
+// تغيير الألوان
+let themes = [
+    ["#10051f","#ff35b8","#a000ff","#00cfff"],
+    ["#071b30","#00e5ff","#087cff","#35ffce"],
+    ["#26051f","#ff1744","#ff8c00","#ff43b5"],
+    ["#101b12","#48ff91","#00bfa5","#d6ff46"]
+];
+
+let current = 0;
+
+document.getElementById("colorBtn").onclick = function() {
+    current = (current + 1) % themes.length;
+
+    let t = themes[current];
+
+    document.body.style.background = t[0];
+
+    document.querySelectorAll(".section, .projects-section")
+    .forEach(box => {
+        box.style.borderColor = t[1];
+        box.style.boxShadow = "0 0 22px " + t[2];
+    });
+
+    document.querySelectorAll(".project-card")
+    .forEach(card => {
+        card.style.borderColor = t[3];
+    });
+
+    document.querySelectorAll("h1,h2")
+    .forEach(title => {
+        title.style.color = t[1];
+    });
+
+    document.querySelectorAll(".btn,.github-btn")
+    .forEach(button => {
+        button.style.background =
+            "linear-gradient(135deg," + t[1] + "," + t[2] + ")";
+    });
+};
+
+// التأثير السحري
+document.getElementById("magicBtn").onclick = function() {
+    for(let i = 0; i < 40; i++) {
+        createShape();
+    }
+};
+
+// نموذج التواصل
+document.getElementById("contactForm").onsubmit = function(e) {
+    e.preventDefault();
+    alert("شكراً لزيارتك موقعي 💗✨");
+    this.reset();
+};
+
+</script>
+
+</body>
+</html>
